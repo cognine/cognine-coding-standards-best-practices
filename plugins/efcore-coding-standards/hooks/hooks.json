@@ -1,0 +1,45 @@
+{
+  "description": "Automated guardrails for the EF Core Coding Standards: approved libraries, GitFlow branching/commits, migration safety (local vs. shared/production), EF-specific anti-patterns (lazy loading, data annotations, IQueryable leaks), and SQL-injection/connection-string security.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_commit_message.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_branch_name.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_approved_libraries.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_migration_command.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|create_file|str_replace",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_approved_libraries.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_security_practices.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_efcore_antipatterns.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

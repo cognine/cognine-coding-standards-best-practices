@@ -1,0 +1,50 @@
+{
+  "name": "cognine-coding-standards-best-practices",
+  "owner": { "name": "Cognine" },
+  "description": "Internal developer tools and custom Claude Code plugins for Cognine.",
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "name": "react-coding-standards-best-practices",
+      "source": "./plugins/react-coding-standards-best-practices",
+      "description": "Comprehensive React coding standards and best practices for Claude Code.",
+      "version": "1.0.3"
+    },
+    {
+      "name": "expressjs-coding-standards-best-practices",
+      "source": "./plugins/expressjs-coding-standards-best-practices",
+      "description": "Express.js coding standards and best practices for Claude Code, generated from the Coding Standards & Best Practices (Express Js) document.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "angular-coding-standards-best-practices",
+      "source": "./plugins/angular-coding-standards-best-practices",
+      "description": "Angular coding standards and best practices for Claude Code, generated from the Coding Standards & Best Practices (Angular) document.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "java-springboot-coding-standards-best-practices",
+      "source": "./plugins/java-springboot-coding-standards-best-practices",
+      "description": "Java and Spring Boot coding standards and best practices for Claude Code, generated from the Coding Standards & Best Practices (Java and Spring Boot) document.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "vuejs-coding-standards-best-practices",
+      "source": "./plugins/vuejs-coding-standards-best-practices",
+      "description": "Vue.js coding standards and best practices for Claude Code, generated from the Coding Standards & Best Practices (Vue.js) document.",
+      "version": "1.0.0"
+    },
+        {
+      "name": "python-django-coding-standards-best-practices",
+      "source": "./plugins/python-django-coding-standards-best-practices",
+      "description": "Python and Django standards with short commands and automatic PostToolUse checks.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "python-fastapi-coding-standards-best-practices",
+      "source": "./plugins/python-fastapi-coding-standards-best-practices",
+      "description": "Python and FastAPI standards with short commands and automatic PostToolUse checks.",
+      "version": "1.0.0"
+    }
+  ]
+}

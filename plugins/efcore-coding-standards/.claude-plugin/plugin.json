@@ -1,0 +1,19 @@
+{
+  "name": "efcore-coding-standards",
+  "version": "1.0.0",
+  "description": "Enforces Cognine's Entity Framework Core (EF Core) Coding Standards & Best Practices (AzureApps Practice, v1.0) for EF Core 7/8 on SQL Server: Clean Architecture placement, DbContext/entity configuration via Fluent API, the IQueryable vs IEnumerable distinction, lazy loading avoidance, join strategy, query performance patterns, migration workflow, approved libraries, GitFlow branching + commit conventions, unit/integration testing, and SQL-injection/connection-string security. Ships as skills (guidance Claude follows while writing/reviewing EF Core code) plus hooks (automated checks on commits, branches, package installs, migrations, and file edits).",
+  "author": {
+    "name": "Cognine - AzureApps Practice"
+  },
+  "homepage": "https://cognine.example/azureapps/efcore-standards",
+  "license": "Internal-Confidential",
+  "keywords": [
+    "efcore",
+    "entity-framework",
+    "dotnet",
+    "csharp",
+    "sql-server",
+    "orm",
+    "code-review"
+  ]
+}

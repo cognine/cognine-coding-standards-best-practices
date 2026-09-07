@@ -1,0 +1,15 @@
+{
+  "name": "webapi-fastendpoints-standards",
+  "version": "1.0.0",
+  "description": "Enforces Cognine's Web API & FastEndpoints Coding Standards (AzureApps Practice, v1.0) for ASP.NET Core projects: Clean Architecture layering, naming, documentation, thin controllers, the FastEndpoints REPR pattern, request/response and validation design, middleware ordering, caching, OpenAPI, approved libraries, security practices, observability, GitFlow/commit conventions, and unit testing coverage targets.",
+  "author": {
+    "name": "Web API Standards Plugin Maintainers"
+  },
+  "keywords": [
+    "aspnet-core",
+    "web-api",
+    "fastendpoints",
+    "clean-architecture",
+    "coding-standards"
+  ]
+}

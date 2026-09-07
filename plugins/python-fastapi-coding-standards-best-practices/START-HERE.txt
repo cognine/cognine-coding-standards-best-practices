@@ -1,0 +1,27 @@
+COGNINE PYTHON STANDARDS PLUGINS - START HERE
+
+This folder is a portable Claude Code marketplace containing:
+
+- dj: Python and Django standards
+- fa: Python and FastAPI standards
+
+WINDOWS QUICK INSTALL
+
+1. Install Claude Code and Python if they are not already installed.
+2. Open PowerShell in this extracted cognine-coe-coding-standards folder.
+3. Run:
+
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install-python-standards.ps1
+
+4. Change to the Django or FastAPI project that you want to review.
+5. Start Claude Code by running:
+
+claude
+
+6. Inside Claude Code, test one of these commands:
+
+/dj:a all
+/fa:a all
+
+Read CLAUDE-PLUGIN-INSTALLATION-AND-USAGE-GUIDE.txt for complete instructions,
+all commands, installation alternatives, updates, troubleshooting, and uninstall steps.

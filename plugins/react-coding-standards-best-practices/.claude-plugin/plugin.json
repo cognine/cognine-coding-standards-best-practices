@@ -1,0 +1,19 @@
+{
+  "name": "react-coding-standards-best-practices",
+  "displayName": "React Coding Standards & Best Practices",
+  "description": "Comprehensive React coding standards and best practices plugin for Claude Code. Bundles 9 skill files, 3 PostToolUse hooks, and 3 on-demand slash commands derived from the React OpenSource Coding Standards & Best Practices document.",
+  "version": "1.0.3",
+  "author": { "name": "Cognine" },
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "coding-standards",
+    "best-practices",
+    "accessibility",
+    "security",
+    "performance",
+    "state-management",
+    "error-handling",
+    "architecture"
+  ]
+}

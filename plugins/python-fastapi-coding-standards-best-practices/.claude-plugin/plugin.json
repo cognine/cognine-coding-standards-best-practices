@@ -1,0 +1,9 @@
+{
+  "name": "python-fastapi-coding-standards-best-practices",
+  "displayName": "Python and FastAPI Standards",
+  "description": "Python and FastAPI coding standards, audit skills, and automatic PostToolUse checks.",
+  "version": "1.0.0",
+  "author": { "name": "Cognine" },
+  "license": "MIT",
+  "keywords": ["python", "fastapi", "pydantic", "standards", "quality", "security"]
+}

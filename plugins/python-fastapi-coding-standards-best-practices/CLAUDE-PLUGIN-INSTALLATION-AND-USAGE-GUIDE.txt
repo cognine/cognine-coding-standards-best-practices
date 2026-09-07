@@ -1,0 +1,1032 @@
+COGNINE PYTHON STANDARDS PLUGINS FOR CLAUDE CODE
+COMPLETE INSTALLATION, SHARING, USAGE, UPDATE, AND UNINSTALL GUIDE
+
+Guide date: 2026-09-04
+
+======================================================================
+1. WHAT THESE PLUGINS ARE
+======================================================================
+
+This package provides two Claude Code plugins:
+
+1. dj
+   Python and Django coding standards and best practices.
+
+2. fa
+   Python and FastAPI coding standards and best practices.
+
+Both plugins contain:
+
+- Six detailed standards skills.
+- Three short, on-demand audit commands.
+- Three Python validators registered under a PostToolUse hook.
+- Automatic checks after Claude uses Write, Edit, or MultiEdit.
+
+The short command namespaces are:
+
+- Django:  /dj:...
+- FastAPI: /fa:...
+
+Examples:
+
+/dj:a all
+/fa:a all
+
+IMPORTANT:
+
+- /dj by itself is not a valid command.
+- /fa by itself is not a valid command.
+- /dj:a and /fa:a are valid commands.
+- PowerShell commands must be entered in PowerShell, not in the Claude prompt.
+- Slash commands beginning with / must be entered inside a running Claude Code session.
+
+======================================================================
+2. WHAT TO GIVE TO ANOTHER PERSON
+======================================================================
+
+Give your friend the entire folder named:
+
+cognine-coe-coding-standards
+
+Do not send only the dj or fa folder for a normal marketplace installation. The complete
+folder contains the marketplace catalog, both plugins, hook scripts, standards skills,
+and installation helpers.
+
+The shared folder must include at least:
+
+cognine-coe-coding-standards/
+  .claude-plugin/
+    marketplace.json
+  plugins/
+    dj/
+    fa/
+  install-python-standards.ps1
+  uninstall-python-standards.ps1
+  CLAUDE-PLUGIN-INSTALLATION-AND-USAGE-GUIDE.txt
+
+Recommended sharing methods:
+
+METHOD A - ZIP file for direct sharing
+
+1. Compress the complete cognine-coe-coding-standards folder.
+2. Send the ZIP file to your friend using an approved company file-sharing method.
+3. Your friend extracts the complete folder before installing it.
+
+METHOD B - Git repository for a team
+
+1. Commit the complete marketplace folder to a private company GitHub, GitLab, or other
+   approved Git repository.
+2. Give the repository address and access permissions to your friend.
+3. Your friend can add the repository directly as a Claude Code marketplace.
+
+Git distribution is preferable when several people need updates. ZIP distribution is
+simpler for one-time local installation.
+
+SECURITY NOTE:
+
+Claude Code plugins are trusted software. Their hooks execute local Python scripts using
+the current user's permissions. The recipient should review or trust the package and its
+source before installing it.
+
+======================================================================
+3. PREREQUISITES ON YOUR FRIEND'S COMPUTER
+======================================================================
+
+3.1 Claude Code account access
+
+Your friend needs access to Claude Code through a supported Claude Pro, Max, Team,
+Enterprise, or Console account, or through a supported third-party API provider.
+
+3.2 Install Claude Code on Windows
+
+Open Windows PowerShell and use one of these official installation methods.
+
+Recommended native installer:
+
+irm https://claude.ai/install.ps1 | iex
+
+Alternative using WinGet:
+
+winget install Anthropic.ClaudeCode
+
+Alternative using npm with Node.js 18 or later:
+
+npm install -g @anthropic-ai/claude-code
+
+Git for Windows is recommended for a native Windows Claude Code installation.
+
+3.3 Verify Claude Code
+
+Run these commands in PowerShell:
+
+claude --version
+claude doctor
+
+If the claude command is not found, close and reopen PowerShell after installation.
+
+3.4 Log in
+
+Run this command in PowerShell:
+
+claude
+
+Follow the browser login prompts if Claude asks for authentication. After login, exit the
+temporary session if necessary by using /exit or Ctrl+C.
+
+3.5 Install Python for the automatic hooks
+
+The plugin hooks call the command named python. Verify it in PowerShell:
+
+python --version
+
+Python 3.8 or newer is recommended. If python is not found, install Python and ensure the
+installer's Add Python to PATH option is enabled. Restart PowerShell after changing PATH.
+
+======================================================================
+4. RECOMMENDED INSTALLATION FROM A SHARED ZIP OR FOLDER
+======================================================================
+
+These instructions assume you extracted the marketplace to:
+
+C:\ClaudePlugins\cognine-coe-coding-standards
+
+The folder can be located elsewhere. Replace the example path with the actual extracted
+path. Do not use your own user-specific path on your friend's computer.
+
+STEP 1 - Open PowerShell
+
+Use the Windows Start menu, search for PowerShell, and open it. Administrator access is
+not normally required.
+
+STEP 2 - Change to the extracted marketplace folder
+
+Set-Location "C:\ClaudePlugins\cognine-coe-coding-standards"
+
+STEP 3 - Run the clean installer
+
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install-python-standards.ps1
+
+The installer performs the following operations:
+
+1. Confirms that the claude command is available.
+2. Validates the local marketplace using Claude Code's validator.
+3. Detects whether cognine-plugin-marketplace is already registered.
+4. Removes previous Python standards plugin identities when they are installed.
+5. Adds the marketplace or refreshes its existing registration.
+6. Installs dj@cognine-plugin-marketplace at user scope.
+7. Installs fa@cognine-plugin-marketplace at user scope.
+
+The user scope makes both plugins available in every Claude Code project for that user.
+
+STEP 4 - Start Claude from the project that should be reviewed
+
+For a Django project:
+
+Set-Location "C:\Projects\my-django-project"
+claude
+
+For a FastAPI project:
+
+Set-Location "C:\Projects\my-fastapi-project"
+claude
+
+Always start Claude from the project root. The audit commands inspect the current Claude
+project, not the marketplace folder.
+
+STEP 5 - Confirm the plugins
+
+Inside Claude Code, enter:
+
+/plugin list
+
+The installed list should include:
+
+dj@cognine-plugin-marketplace
+fa@cognine-plugin-marketplace
+
+If the plugins were installed while the current Claude session was already open, run:
+
+/reload-plugins
+
+A newly started Claude session does not require /reload-plugins.
+
+STEP 6 - Run a basic test
+
+Inside a Django project:
+
+/dj:a all
+
+Inside a FastAPI project:
+
+/fa:a all
+
+======================================================================
+5. MANUAL INSTALLATION FROM A LOCAL FOLDER
+======================================================================
+
+Use this method  if you prefer to see every command.
+
+Run the following in PowerShell. The first location must be the parent directory of the
+extracted cognine-coe-coding-standards folder.
+
+Set-Location "C:\ClaudePlugins"
+
+Validate the package:
+
+claude plugin validate .\cognine-coe-coding-standards
+
+List known marketplaces:
+
+claude plugin marketplace list
+
+If cognine-plugin-marketplace is NOT listed, add it:
+
+claude plugin marketplace add ./cognine-coe-coding-standards --scope user
+
+If cognine-plugin-marketplace IS already listed, refresh it instead:
+
+claude plugin marketplace update cognine-plugin-marketplace
+
+Install both plugins:
+
+claude plugin install dj@cognine-plugin-marketplace --scope user
+claude plugin install fa@cognine-plugin-marketplace --scope user
+
+Confirm installation:
+
+claude plugin list
+
+IMPORTANT MARKETPLACE PATH RULE:
+
+Pass the marketplace directory, not the marketplace.json file. When using the Add
+Marketplace dialog, use a source such as:
+
+./cognine-coe-coding-standards
+
+Do not enter a quoted absolute Windows path such as:
+
+"C:\Users\Someone\Downloads\cognine-coe-coding-standards"
+
+The relative ./ form avoids the Invalid marketplace source format error in interfaces
+that accept only owner/repo, a URL, or a ./ local path.
+
+======================================================================
+6. INSTALLATION FROM INSIDE AN INTERACTIVE CLAUDE SESSION
+======================================================================
+
+This is the slash-command equivalent of the manual CLI method.
+
+STEP 1 - Start Claude from the parent directory of the marketplace
+
+Run in PowerShell:
+
+Set-Location "C:\ClaudePlugins"
+claude
+
+STEP 2 - Add the marketplace inside Claude
+
+/plugin marketplace add ./cognine-coe-coding-standards
+
+STEP 3 - Install the plugins inside Claude
+
+/plugin install dj@cognine-plugin-marketplace
+/plugin install fa@cognine-plugin-marketplace
+
+STEP 4 - Reload and confirm
+
+/reload-plugins
+/plugin list
+
+The /plugin command also opens Claude Code's plugin manager, where installed plugins can
+be enabled, disabled, or uninstalled interactively.
+
+======================================================================
+7. INSTALLATION FROM GITHUB OR ANOTHER GIT HOST
+======================================================================
+
+This method is recommended for team distribution and repeatable updates.
+
+7.1 GitHub owner/repository format
+
+If the complete marketplace is published as:
+
+https://github.com/OWNER/REPOSITORY
+
+Run in PowerShell:
+
+claude plugin marketplace add OWNER/REPOSITORY --scope user
+claude plugin install dj@cognine-plugin-marketplace --scope user
+claude plugin install fa@cognine-plugin-marketplace --scope user
+
+The same marketplace can be added from inside Claude:
+
+/plugin marketplace add OWNER/REPOSITORY
+/plugin install dj@cognine-plugin-marketplace
+/plugin install fa@cognine-plugin-marketplace
+
+7.2 Full Git URL
+
+For GitLab, an internal Git server, or another provider:
+
+claude plugin marketplace add https://git.example.com/team/repository.git --scope user
+
+Then install dj and fa using the same plugin install commands shown above.
+
+For a private repository, configure Git credentials or authenticate with the relevant
+company Git provider before adding the marketplace.
+
+======================================================================
+8. TEMPORARY USE WITHOUT INSTALLATION
+======================================================================
+
+This method is useful for development, demonstrations, or testing. It loads the plugin
+folders only for the newly started Claude session and does not create a persistent
+marketplace installation.
+
+Run in PowerShell from the marketplace root:
+
+Set-Location "C:\ClaudePlugins\cognine-coe-coding-standards"
+claude --plugin-dir ./plugins/dj --plugin-dir ./plugins/fa
+
+Inside that temporary Claude session, use the same /dj:... and /fa:... commands.
+
+When that Claude session closes, the temporary plugin loading ends. Use the marketplace
+installation for normal daily use.
+
+======================================================================
+9. INSTALLATION SCOPES
+======================================================================
+
+Claude Code supports three normal plugin installation scopes:
+
+user
+  Available to this user across all projects. This is the recommended default.
+
+project
+  Shared through the current project's .claude/settings.json file. Use this when the
+  entire project team should have the plugin declared for that repository.
+
+local
+  Available only to this user in the current project and not shared with collaborators.
+
+Manual examples:
+
+claude plugin install dj@cognine-plugin-marketplace --scope user
+claude plugin install fa@cognine-plugin-marketplace --scope user
+
+claude plugin install dj@cognine-plugin-marketplace --scope project
+claude plugin install fa@cognine-plugin-marketplace --scope project
+
+claude plugin install dj@cognine-plugin-marketplace --scope local
+claude plugin install fa@cognine-plugin-marketplace --scope local
+
+To use the helper for project or local scope, start PowerShell in the target project and
+run the helper by its full path:
+
+powershell -NoProfile -ExecutionPolicy Bypass -File "C:\ClaudePlugins\cognine-coe-coding-standards\install-python-standards.ps1" -Scope project
+
+Replace project with local for a local-scope installation.
+
+======================================================================
+10. DJANGO PLUGIN: SHORT AUDIT COMMANDS
+======================================================================
+
+10.1 Complete or focused Django standards audit
+
+Command:
+
+/dj:a [scope]
+
+Available scopes:
+
+all
+  Reviews naming, structure, documentation, architecture, security, configuration,
+  dependencies, tests, and relevant project files.
+
+naming
+  Focuses on project/app names, models, fields, URLs, serializers, and file organization.
+
+architecture
+  Focuses on MTV boundaries, service placement, selectors/repositories, and DRF design.
+
+security
+  Focuses on CSRF, XSS, SQL injection risks, credentials, secrets, and deployment posture.
+
+Examples:
+
+/dj:a all
+/dj:a naming
+/dj:a architecture
+/dj:a security
+
+Expected result:
+
+- Executive summary and finding counts.
+- Mandatory blockers.
+- Recommended fixes.
+- File references and approximate lines.
+- Standards section references.
+- A quick file-by-file checklist.
+
+10.2 Django REST Framework API design review
+
+Command:
+
+/dj:api [focus]
+
+Available focus values:
+
+all
+  Reviews all DRF design areas.
+
+viewset
+  Reviews API view and ViewSet responsibilities and action naming.
+
+serializer
+  Reviews serializer naming, responsibility, contracts, and validation.
+
+permission
+  Reviews permission classes and authorization boundaries.
+
+routing
+  Reviews URL consistency, versioning, endpoint naming, and routing.
+
+Examples:
+
+/dj:api all
+/dj:api viewset
+/dj:api serializer
+/dj:api permission
+/dj:api routing
+
+The report includes priority, file, issue, standards section, and suggested correction.
+
+10.3 Django quality gate
+
+Command:
+
+/dj:q [target]
+
+Available targets:
+
+local
+  Reviews local developer readiness, configuration, tests, and quality tools.
+
+ci
+  Reviews CI quality gates, coverage, linting, typing, and security scans.
+
+release
+  Reviews deployment checks, migrations, static collection, security, and release
+  readiness.
+
+Examples:
+
+/dj:q local
+/dj:q ci
+/dj:q release
+
+The result reports pass, warning, or fail for each gate and ends with READY or NOT READY.
+
+======================================================================
+11. FASTAPI PLUGIN: SHORT AUDIT COMMANDS
+======================================================================
+
+11.1 Complete or focused Python/FastAPI standards audit
+
+Command:
+
+/fa:a [scope]
+
+Available scopes:
+
+all
+  Reviews naming, typing, documentation, project structure, architecture, tests, and
+  security indicators.
+
+naming
+  Focuses on identifiers, modules, packages, files, and project structure.
+
+typing
+  Focuses on function signatures, strict typing, Pydantic schemas, and API boundaries.
+
+docs
+  Focuses on module, class, function, and public API documentation.
+
+Examples:
+
+/fa:a all
+/fa:a naming
+/fa:a typing
+/fa:a docs
+
+The findings are grouped into mandatory blockers, important improvements, and optional
+refinements. Each finding should include the file, line, rule section, and correction.
+
+11.2 FastAPI architecture review
+
+Command:
+
+/fa:ar [focus]
+
+Available focus values:
+
+all
+  Reviews all supported architecture layers.
+
+routers
+  Reviews route handlers and verifies that handlers remain thin.
+
+services
+  Reviews placement and separation of business logic.
+
+repositories
+  Reviews data-access isolation and repository boundaries.
+
+di
+  Reviews FastAPI Depends usage and explicit dependency wiring.
+
+Examples:
+
+/fa:ar all
+/fa:ar routers
+/fa:ar services
+/fa:ar repositories
+/fa:ar di
+
+The report identifies layer violations, affected files, severity, and minimum refactors.
+
+11.3 FastAPI security and deployment review
+
+Command:
+
+/fa:s [target]
+
+Available targets:
+
+local
+  Reviews local security posture and development configuration.
+
+ci
+  Reviews dependency checks, security tools, and CI hardening.
+
+release
+  Reviews secrets, validation, logging, dependencies, and deployment readiness.
+
+Examples:
+
+/fa:s local
+/fa:s ci
+/fa:s release
+
+The result reports pass, warning, or fail and provides prioritized fix instructions.
+
+======================================================================
+12. DIRECT USE OF THE DJANGO REFERENCE SKILLS
+======================================================================
+
+The three short commands are the easiest way to perform audits. The six reference skills
+can also be invoked directly when focused guidance is needed. Add a natural-language
+request after the skill name so Claude knows what to apply it to.
+
+12.1 Architecture and design
+
+/dj:django-architecture-and-patterns Review this project's MTV boundaries and services.
+
+Use for MTV separation, service layers, selectors/repositories, SOLID, and DRF design.
+
+12.2 Documentation and contracts
+
+/dj:django-documentation-and-api-contracts Review models and serializers for missing documentation.
+
+Use for model/view/serializer documentation, docstrings, help_text, migrations, settings,
+and API contract clarity.
+
+12.3 Libraries and toolchain
+
+/dj:django-libraries-and-toolchain Review pyproject.toml and dependency choices.
+
+Use for dependency selection, Django-version compatibility, linting, and pre-commit setup.
+
+12.4 Naming and structure
+
+/dj:django-naming-and-structure Review app names, model names, URLs, and folder layout.
+
+Use for project/app naming, model/field naming, serializers, URLs, and layer placement.
+
+12.5 Security and deployment
+
+/dj:django-security-and-deployment Review settings and authentication before release.
+
+Use for CSRF, authentication, authorization, secret handling, middleware, HTTPS, cookies,
+and deployment controls.
+
+12.6 Testing and quality
+
+/dj:django-testing-and-quality Review tests and CI merge readiness.
+
+Use for pytest strategy, branch and commit conventions, CI gates, and release hygiene.
+
+Claude may also load these reference skills automatically when the current request clearly
+matches their subject. Direct invocation is useful when the user wants to force a specific
+standards reference into the current task.
+
+======================================================================
+13. DIRECT USE OF THE FASTAPI AND PYTHON REFERENCE SKILLS
+======================================================================
+
+13.1 FastAPI architecture and patterns
+
+/fa:fastapi-architecture-and-patterns Review router, service, and repository boundaries.
+
+Use for SOLID, dependency injection, service/repository design, router structure, and
+testable application layering.
+
+13.2 FastAPI libraries and toolchain
+
+/fa:fastapi-libraries-and-toolchain Review dependencies and mandatory quality tools.
+
+Use for dependency policy, ruff, black, mypy, bandit, pre-commit, and operational tools.
+
+13.3 FastAPI security and deployment
+
+/fa:fastapi-security-and-deployment Review validation, secrets, and deployment security.
+
+Use for Pydantic boundary validation, secret handling, vulnerability checks, and secure
+deployment practices.
+
+13.4 Python core standards
+
+/fa:python-core-standards Review the Python naming, packaging, and src layout.
+
+Use for identifiers, module/package naming, repository layout, file organization, and
+shared Python conventions.
+
+13.5 Python docstrings and typing
+
+/fa:python-docstrings-and-typing Review public interfaces for typing and docstrings.
+
+Use for Google-style docstrings, typed signatures, public APIs, and maintainability.
+
+13.6 Python testing and quality
+
+/fa:python-testing-and-quality Review pytest structure and CI quality gates.
+
+Use for test organization, branching, commits, CI checks, and merge readiness.
+
+======================================================================
+14. HOW THE AUTOMATIC POSTTOOLUSE HOOKS WORK
+======================================================================
+
+No slash command is required to activate the hooks. They are loaded when the plugin is
+installed and enabled.
+
+The hooks run after Claude uses one of these file-changing tools:
+
+- Write
+- Edit
+- MultiEdit
+
+The Django plugin runs:
+
+- django-coding-standards-validator.py
+- django-coding-quality-check-validator.py
+- django-coding-security-hook-validator.py
+
+The FastAPI plugin runs:
+
+- python-fastapi-standards-validator.py
+- python-fastapi-quality-check-validator.py
+- python-fastapi-security-hook-validator.py
+
+Important behavior:
+
+- Hooks run when Claude edits files through Claude Code.
+- Hooks do not run merely because a human edits a file in another editor.
+- Hooks require the python command to be available on PATH.
+- A validator can return findings to Claude after a relevant edit.
+- Claude can then use that feedback to correct the changed code.
+- The plugin manager may display one PostToolUse hook entry even though that entry invokes
+  three validator scripts.
+
+Simple hook test:
+
+1. Start Claude inside a disposable Django or FastAPI test project.
+2. Ask Claude to create or edit a Python file.
+3. Ask it to intentionally add an obvious naming or security violation only in disposable
+   test code.
+4. Observe whether the PostToolUse validator returns feedback.
+5. Remove the disposable violation after the test.
+
+Do not intentionally add insecure code to a real project just to test a hook.
+
+======================================================================
+15. RECOMMENDED DAILY WORKFLOWS
+======================================================================
+
+15.1 Django feature review
+
+1. Start Claude in the Django project root.
+2. Run /dj:a all.
+3. Run /dj:api all if the feature exposes DRF endpoints.
+4. Ask Claude to fix mandatory blockers.
+5. Run /dj:q ci before creating a pull request.
+6. Run /dj:q release before deployment.
+
+15.2 Django focused review
+
+Use /dj:a naming after adding models, apps, serializers, or URLs.
+Use /dj:a architecture after adding services, selectors, or complex views.
+Use /dj:a security after changing authentication, permissions, settings, or forms.
+
+15.3 FastAPI feature review
+
+1. Start Claude in the FastAPI project root.
+2. Run /fa:a all.
+3. Run /fa:ar all after adding routers, services, repositories, or dependencies.
+4. Ask Claude to fix mandatory blockers.
+5. Run /fa:s ci before creating a pull request.
+6. Run /fa:s release before deployment.
+
+15.4 Pure Python project review
+
+The fa plugin includes shared Python standards. For a non-FastAPI Python project, use:
+
+/fa:a naming
+/fa:a typing
+/fa:a docs
+/fa:python-core-standards Review this repository.
+/fa:python-docstrings-and-typing Review public interfaces.
+/fa:python-testing-and-quality Review test and CI readiness.
+
+15.5 Applying audit findings
+
+The audit commands primarily produce review findings. After reviewing the report, give
+Claude a clear follow-up instruction, for example:
+
+Fix only the mandatory blockers from the audit. Preserve behavior and show me each change.
+
+or:
+
+Create a remediation plan for the high-priority findings without editing files yet.
+
+======================================================================
+16. VERIFY, INSPECT, ENABLE, DISABLE, AND RELOAD
+======================================================================
+
+Run these commands in PowerShell:
+
+List installed plugins:
+
+claude plugin list
+
+Show Django plugin components:
+
+claude plugin details dj@cognine-plugin-marketplace
+
+Show FastAPI plugin components:
+
+claude plugin details fa@cognine-plugin-marketplace
+
+Validate the marketplace:
+
+claude plugin validate "C:\ClaudePlugins\cognine-coe-coding-standards"
+
+Disable without uninstalling:
+
+claude plugin disable dj@cognine-plugin-marketplace
+claude plugin disable fa@cognine-plugin-marketplace
+
+Enable again:
+
+claude plugin enable dj@cognine-plugin-marketplace
+claude plugin enable fa@cognine-plugin-marketplace
+
+Inside an already running Claude session, reload changed plugin state with:
+
+/reload-plugins
+
+Inside Claude, /help shows available custom commands and skills.
+
+======================================================================
+17. UPDATING THE PLUGINS
+======================================================================
+
+LOCAL ZIP OR FOLDER DISTRIBUTION:
+
+1. Replace the old marketplace folder with the newer complete folder received from the
+   trusted sender.
+2. Keep the same folder name if possible.
+3. Run the clean installer again:
+
+Set-Location "C:\ClaudePlugins\cognine-coe-coding-standards"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install-python-standards.ps1
+
+4. Start a new Claude session, or run /reload-plugins in an existing session.
+
+GIT DISTRIBUTION:
+
+Refresh the marketplace:
+
+claude plugin marketplace update cognine-plugin-marketplace
+
+Update the installed plugins:
+
+claude plugin update dj@cognine-plugin-marketplace --scope user
+claude plugin update fa@cognine-plugin-marketplace --scope user
+
+The plugin maintainer should increment plugin versions whenever publishing changed plugin
+content so recipients receive a distinct cached release.
+
+======================================================================
+18. UNINSTALLATION
+======================================================================
+
+18.1 Recommended helper
+
+Run in PowerShell from the marketplace folder:
+
+Set-Location "C:\ClaudePlugins\cognine-coe-coding-standards"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall-python-standards.ps1
+
+This removes dj, fa, and any recognized previous long Python plugin identities from user
+scope. It keeps the marketplace because that marketplace may contain unrelated plugins.
+
+18.2 Direct uninstall commands for the current plugins
+
+claude plugin uninstall dj@cognine-plugin-marketplace --scope user
+claude plugin uninstall fa@cognine-plugin-marketplace --scope user
+
+18.3 Direct uninstall commands for previous plugin names
+
+claude plugin uninstall python-django-coding-standards-best-practices@cognine-plugin-marketplace --scope user
+claude plugin uninstall python-fastapi-coding-standards-best-practices@cognine-plugin-marketplace --scope user
+claude plugin uninstall fapi@cognine-plugin-marketplace --scope user
+
+If a plugin was installed with project or local scope, run the uninstall command from that
+project and replace --scope user with --scope project or --scope local.
+
+18.4 Remove the marketplace only when no marketplace plugins are needed
+
+claude plugin marketplace remove cognine-plugin-marketplace
+
+WARNING:
+
+Removing the marketplace also uninstalls plugins installed from that marketplace. Do not
+remove it if the user still needs dj, fa, the React standards plugin, or another plugin
+from the same catalog.
+
+======================================================================
+19. TROUBLESHOOTING
+======================================================================
+
+PROBLEM: Unknown command: /fa
+
+Cause:
+The plugin namespace alone is incomplete.
+
+Solution:
+Use a full command such as /fa:a all, /fa:ar all, or /fa:s release.
+
+PROBLEM: Unknown command: /fa:a or /dj:a
+
+Solutions:
+
+1. Run /plugin list inside Claude and confirm that dj and fa are installed and enabled.
+2. Run /reload-plugins if installation happened during the current session.
+3. Start a new Claude session.
+4. Confirm exact lowercase spelling and include the colon.
+5. Run claude plugin details fa@cognine-plugin-marketplace in PowerShell.
+6. Update Claude Code if /plugin itself is unknown.
+
+PROBLEM: Invalid marketplace source format
+
+Solutions:
+
+1. Start PowerShell in the parent folder of cognine-coe-coding-standards.
+2. Use ./cognine-coe-coding-standards as the source.
+3. Point to the directory, not .claude-plugin/marketplace.json.
+4. Alternatively, run the supplied install-python-standards.ps1 helper.
+
+PROBLEM: Marketplace is already registered
+
+Solution:
+
+claude plugin marketplace update cognine-plugin-marketplace
+
+Then install or update dj and fa.
+
+PROBLEM: /plugin is not recognized
+
+Check the version:
+
+claude --version
+
+Update the installation. For npm installations:
+
+npm install -g @anthropic-ai/claude-code@latest
+
+For WinGet installations:
+
+winget upgrade Anthropic.ClaudeCode
+
+Then close and reopen the terminal.
+
+PROBLEM: The hooks report that python is not found
+
+Check:
+
+python --version
+where.exe python
+
+Install Python or correct PATH, then start a new Claude session.
+
+PROBLEM: Plugin is installed but audits the wrong files
+
+Cause:
+Claude was started from the marketplace folder or another directory instead of the target
+application repository.
+
+Solution:
+
+Exit Claude, change to the Django/FastAPI project root in PowerShell, and run claude again.
+
+PROBLEM: Friend copied only plugins/dj and plugins/fa
+
+Solution:
+
+Send the complete cognine-coe-coding-standards folder for marketplace installation. As a
+temporary alternative, the friend can load the two plugin directories with --plugin-dir.
+
+PROBLEM: Private Git repository cannot be accessed
+
+Solution:
+
+Authenticate with the company Git provider and verify that the repository can be cloned
+normally before adding it as a marketplace.
+
+PROBLEM: Plugin installed in the wrong scope
+
+Solution:
+
+Uninstall it using the original scope, then reinstall with the required user, project, or
+local scope. The default scope is user.
+
+======================================================================
+20. QUICK REFERENCE
+======================================================================
+
+INSTALL BOTH ON WINDOWS:
+
+Set-Location "C:\ClaudePlugins\cognine-coe-coding-standards"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install-python-standards.ps1
+
+START CLAUDE IN A PROJECT:
+
+Set-Location "C:\Projects\my-project"
+claude
+
+DJANGO:
+
+/dj:a all
+/dj:api all
+/dj:q release
+
+FASTAPI:
+
+/fa:a all
+/fa:ar all
+/fa:s release
+
+CONFIRM:
+
+/plugin list
+
+RELOAD AN OPEN SESSION:
+
+/reload-plugins
+
+UNINSTALL BOTH:
+
+Set-Location "C:\ClaudePlugins\cognine-coe-coding-standards"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall-python-standards.ps1
+
+======================================================================
+21. OFFICIAL CLAUDE CODE REFERENCES
+======================================================================
+
+Claude Code setup and authentication:
+https://code.claude.com/docs/en/setup
+
+Creating and adding plugin marketplaces:
+https://code.claude.com/docs/en/plugin-marketplaces
+
+Installing and managing plugins:
+https://code.claude.com/docs/en/discover-plugins
+
+Plugin structure, local testing, hooks, and CLI reference:
+https://code.claude.com/docs/en/plugins-reference
+
+Claude Code plugin development:
+https://code.claude.com/docs/en/plugins
+
+

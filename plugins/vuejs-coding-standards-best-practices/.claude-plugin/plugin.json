@@ -1,0 +1,21 @@
+{
+  "name": "vuejs-coding-standards-best-practices",
+  "displayName": "Vue.js Coding Standards & Best Practices",
+  "description": "Comprehensive Vue.js coding standards and best practices plugin for Claude Code. Bundles 8 skill files, 3 PostToolUse hooks, and 3 on-demand slash commands derived from the Coding Standards & Best Practices (Vue.js) document.",
+  "version": "1.0.0",
+  "author": { "name": "Cognine" },
+  "license": "MIT",
+  "keywords": [
+    "vuejs",
+    "vue",
+    "javascript",
+    "coding-standards",
+    "best-practices",
+    "naming-conventions",
+    "architecture",
+    "security",
+    "performance",
+    "composition-api",
+    "testing"
+  ]
+}

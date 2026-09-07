@@ -1,0 +1,9 @@
+{
+  "name": "python-django-coding-standards-best-practices",
+  "displayName": "Python and Django Standards",
+  "description": "Python and Django coding standards, audit skills, and automatic PostToolUse checks.",
+  "version": "1.0.0",
+  "author": { "name": "Cognine" },
+  "license": "MIT",
+  "keywords": ["python", "django", "drf", "standards", "quality", "security"]
+}
