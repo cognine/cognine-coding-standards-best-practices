@@ -65,12 +65,6 @@
       "version": "1.0.0"
     },
 	{
-      "name": "vuejs-coding-standards-best-practices",
-      "source": "./plugins/vuejs-coding-standards-best-practices",
-      "description": "Vue.js coding standards and best practices for Claude Code, generated from the Coding Standards & Best Practices (Vue.js) document.",
-      "version": "1.0.0"
-    },
-	{
       "name": "typescript-coding-standards-best-practices",
       "source": "./plugins/typescript-coding-standards-best-practices",
       "description": "TypeScript coding standards and best practices for Claude Code, generated from the TypeScript Coding Standards document.",
