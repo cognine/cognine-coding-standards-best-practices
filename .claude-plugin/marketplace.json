@@ -51,6 +51,18 @@
       "source": "./plugins/qa-pipeline",
       "description": "A comprehensive QA plugin that transforms raw requirements into traceable, reviewed test results through ten specialized QA skills, a guided wizard, built-in safety checks, and a centralized backend for end-to-end auditability.",
       "version": "1.0.0"
+    },
+	{
+      "name": "data-modeling-naming-standards-best-practices",
+      "source": "./plugins/data-modeling-naming-standards-best-practices",
+      "description": "Enterprise data modeling naming standards for Claude Code, generated from the Enterprise Data Modeling Naming Standards document.",
+      "version": "1.0.0"
+    },
+	{
+      "name": "sql-naming-standards-best-practices",
+      "source": "./plugins/sql-naming-standards-best-practices",
+      "description": "SQL naming standards for stored procedures and functions for Claude Code, generated from the SQL Naming Standards (Stored Procedures and Functions) document.",
+      "version": "1.0.0"
     }
   ]
 }

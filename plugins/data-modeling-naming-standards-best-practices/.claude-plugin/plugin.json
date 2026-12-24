@@ -1,0 +1,19 @@
+{
+  "name": "data-modeling-naming-standards-best-practices",
+  "displayName": "Enterprise Data Modeling Naming Standards",
+  "description": "Enterprise data modeling naming standards plugin for Claude Code. Bundles 6 skill files, 2 PreToolUse hooks, and 4 on-demand slash commands derived from the Enterprise Data Modeling Naming Standards document.",
+  "version": "1.0.0",
+  "author": { "name": "Cognine" },
+  "license": "MIT",
+  "keywords": [
+    "data-modeling",
+    "naming-conventions",
+    "coding-standards",
+    "best-practices",
+    "medallion",
+    "lakehouse",
+    "data-governance",
+    "adls",
+    "deployment-naming"
+  ]
+}

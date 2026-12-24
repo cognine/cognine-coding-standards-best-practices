@@ -1,0 +1,18 @@
+{
+  "name": "sql-naming-standards-best-practices",
+  "displayName": "SQL Naming Standards (Stored Procedures & Functions)",
+  "description": "SQL naming standards plugin for Claude Code. Bundles 3 skill files, 1 PreToolUse blocker hook, and 1 on-demand slash command derived from the SQL Naming Standards — Stored Procedures and Functions document.",
+  "version": "1.0.0",
+  "author": { "name": "Cognine" },
+  "license": "MIT",
+  "keywords": [
+    "sql",
+    "t-sql",
+    "coding-standards",
+    "best-practices",
+    "naming-conventions",
+    "stored-procedures",
+    "functions",
+    "pascalcase"
+  ]
+}
