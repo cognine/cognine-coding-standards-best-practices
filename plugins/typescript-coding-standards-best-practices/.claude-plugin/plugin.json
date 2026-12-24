@@ -1,0 +1,9 @@
+{
+  "name": "typescript-coding-standards-best-practices",
+  "displayName": "TypeScript Coding Standards & Best Practices",
+  "description": "TypeScript coding standards and best practices plugin for Claude Code. Bundles 2 skill files, 1 PostToolUse hook, and 1 on-demand slash command derived from the TypeScript Coding Standards document.",
+  "version": "1.0.0",
+  "author": { "name": "Cognine" },
+  "license": "MIT",
+  "keywords": ["typescript", "coding-standards", "best-practices", "type-safety", "strict-mode", "generics", "async-await", "code-style"]
+}
