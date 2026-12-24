@@ -1,0 +1,22 @@
+{
+  "name": "qa-pipeline",
+  "displayName": "QA Pipeline",
+  "description": "Ten independent QA skills, the QA Workflow Wizard pane (E2E Workflow and Individual Skill), guard hooks and shared engines, in one plugin.",
+  "version": "0.12.7",
+  "author": {
+    "name": "Cognine"
+  },
+  "skills": "./skills",
+  "icon": "./assets/icon.png",
+  "types": "./types/index.d.ts",
+  "keywords": [
+    "qa",
+    "requirements",
+    "test-design",
+    "traceability",
+    "deduplication",
+    "test-data",
+    "playwright",
+    "failure-analysis"
+  ]
+}

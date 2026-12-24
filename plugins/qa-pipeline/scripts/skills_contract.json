@@ -1,0 +1,1062 @@
+{
+  "_comment": "The one authoritative skill contract. Order, IDs, names, prerequisites, outputs and E2E requirement come from here; the recommender, state, discovery, report builder, coordinator text and pane catalog are checked against it by tests/test_skill_contract.py. acceptedTypes is the union of the former recommender and pane rules.",
+  "version": 1,
+  "skills": [
+    {
+      "id": "requirements-discovery",
+      "expectedArtifacts": [
+        "requirements-discovery_*.json"
+      ],
+      "order": 1,
+      "view": {
+        "budgetChars": 24000
+      },
+      "name": "Requirements Discovery",
+      "title": "Requirements Discovery & Clarification",
+      "description": "Find gaps, conflicts and open questions in requirements.",
+      "requires": "Requirement sources",
+      "acceptedTypes": [
+        "api-spec",
+        "architecture",
+        "document",
+        "requirements",
+        "specification",
+        "ui-design",
+        "user-stories"
+      ],
+      "minInputs": 1,
+      "optionalInputs": [],
+      "outputs": [
+        "requirement inventory and clarification report"
+      ],
+      "representations": {
+        "formats": true,
+        "canonical": ["requirements-discovery_*.json"]
+      },
+      "outputValidation": {
+        "artifactStem": "requirements-discovery"
+      },
+      "approval": "Handoff artifacts need an explicit approval: the person presses the Approve button for the exact file (no name is typed; the session user is recorded). Go Ahead, Skip or silence never approve; Keep as draft approves nothing.",
+      "e2eRequired": false,
+      "supportsIndividual": true,
+      "discoverKinds": [
+        "requirements-doc",
+        "user-stories",
+        "specification",
+        "test-cases",
+        "test-data",
+        "rtm",
+        "duplicate-dataset-list"
+      ],
+      "legacyAliases": [],
+      "milestones": [
+        {
+          "key": "classify",
+          "label": "Content classification"
+        },
+        {
+          "key": "analyze",
+          "label": "Gap and question analysis"
+        },
+        {
+          "key": "result",
+          "label": "Report generation"
+        },
+        {
+          "key": "validate",
+          "label": "Validation"
+        },
+        {
+          "key": "artifacts",
+          "label": "Artifact registration"
+        },
+        {
+          "key": "approval",
+          "label": "Approval"
+        }
+      ],
+      "producesTypes": [],
+      "modes": [],
+      "validateAgainst": [],
+      "traceability": {
+        "role": "producer",
+        "nodeType": "requirement",
+        "items": [
+          "inventory"
+        ],
+        "id": "id",
+        "aliases": [
+          "bizId"
+        ],
+        "refs": [],
+        "text": [],
+        "coverageLevel": null,
+        "coverageNote": "the source requirements themselves: what coverage is measured against"
+      }
+    },
+    {
+      "id": "requirements-analysis",
+      "expectedArtifacts": [
+        "requirements-analysis_*.json"
+      ],
+      "order": 2,
+      "view": {
+        "budgetChars": 24000
+      },
+      "name": "Specification Analysis",
+      "title": "Specification Analysis",
+      "description": "Review requirements for clarity, completeness and testability.",
+      "requires": "Requirement sources",
+      "acceptedTypes": [
+        "api-spec",
+        "architecture",
+        "document",
+        "requirements",
+        "specification",
+        "ui-design",
+        "user-stories"
+      ],
+      "minInputs": 1,
+      "optionalInputs": [
+        "user-stories"
+      ],
+      "outputs": [
+        "structured specification"
+      ],
+      "representations": {
+        "formats": true,
+        "canonical": ["requirements-analysis_*.json", "review_*.json"]
+      },
+      "outputValidation": {
+        "artifactStem": "requirements-analysis"
+      },
+      "approval": "Handoff artifacts need an explicit approval: the person presses the Approve button for the exact file (no name is typed; the session user is recorded). Go Ahead, Skip or silence never approve; Keep as draft approves nothing.",
+      "e2eRequired": true,
+      "supportsIndividual": true,
+      "discoverKinds": [
+        "requirements-doc",
+        "user-stories",
+        "specification",
+        "test-cases",
+        "test-data",
+        "rtm",
+        "duplicate-dataset-list"
+      ],
+      "legacyAliases": [
+        "specification-analysis"
+      ],
+      "milestones": [
+        {
+          "key": "classify",
+          "label": "Content classification"
+        },
+        {
+          "key": "analyze",
+          "label": "Specification analysis"
+        },
+        {
+          "key": "result",
+          "label": "Analysis result generation"
+        },
+        {
+          "key": "validate",
+          "label": "Validation"
+        },
+        {
+          "key": "artifacts",
+          "label": "Artifact registration"
+        },
+        {
+          "key": "approval",
+          "label": "Approval"
+        }
+      ],
+      "producesTypes": [
+        "specification"
+      ],
+      "modes": [
+        "validate",
+        "refine",
+        "generate",
+        "review"
+      ],
+      "validateAgainst": [],
+      "traceability": {
+        "role": "producer",
+        "nodeType": "specification-requirement",
+        "items": [
+          "specification.requirements"
+        ],
+        "id": "id",
+        "aliases": [
+          "uid"
+        ],
+        "refs": [
+          "id"
+        ],
+        "text": [],
+        "coverageLevel": null,
+        "coverageNote": "analysis of the same requirements (same stage as the source): traceable, but it adds no downstream coverage"
+      }
+    },
+    {
+      "id": "user-story-finalization",
+      "expectedArtifacts": [
+        "user-stories_*.json"
+      ],
+      "order": 3,
+      "view": {
+        "budgetChars": 24000
+      },
+      "name": "User Story Generation",
+      "title": "User Story & Acceptance Criteria Finalization",
+      "description": "Create user stories and acceptance criteria.",
+      "requires": "Requirement sources",
+      "acceptedTypes": [
+        "api-spec",
+        "architecture",
+        "document",
+        "requirements",
+        "specification",
+        "ui-design",
+        "user-stories"
+      ],
+      "minInputs": 1,
+      "optionalInputs": [],
+      "outputs": [
+        "user stories with acceptance criteria"
+      ],
+      "representations": {
+        "formats": true,
+        "canonical": ["user-stories_*.json", "review_*.json"]
+      },
+      "outputValidation": {
+        "artifactStem": "user-stories"
+      },
+      "approval": "Handoff artifacts need an explicit approval: the person presses the Approve button for the exact file (no name is typed; the session user is recorded). Go Ahead, Skip or silence never approve; Keep as draft approves nothing.",
+      "e2eRequired": false,
+      "supportsIndividual": true,
+      "discoverKinds": [
+        "requirements-doc",
+        "user-stories",
+        "specification"
+      ],
+      "legacyAliases": [
+        "user-story-generation"
+      ],
+      "milestones": [
+        {
+          "key": "analyze",
+          "label": "Story analysis"
+        },
+        {
+          "key": "result",
+          "label": "Story finalization"
+        },
+        {
+          "key": "validate",
+          "label": "Validation"
+        },
+        {
+          "key": "artifacts",
+          "label": "Artifact registration"
+        },
+        {
+          "key": "approval",
+          "label": "Approval"
+        }
+      ],
+      "producesTypes": [
+        "user-stories"
+      ],
+      "modes": [
+        "validate",
+        "refine",
+        "generate",
+        "review"
+      ],
+      "validateAgainst": [],
+      "traceability": {
+        "role": "producer",
+        "nodeType": "story",
+        "items": [
+          "stories"
+        ],
+        "id": "id",
+        "aliases": [],
+        "refs": [
+          "forRequirements",
+          "forRequirementUids"
+        ],
+        "text": [
+          "story",
+          "acceptanceCriteria"
+        ],
+        "coverageLevel": "story"
+      }
+    },
+    {
+      "id": "test-scenario-design",
+      "expectedArtifacts": [
+        "testscenarios_*.json"
+      ],
+      "order": 4,
+      "view": {
+        "budgetChars": 24000
+      },
+      "name": "Test Scenario Design",
+      "title": "Test Scenario Design",
+      "description": "Create test scenarios.",
+      "requires": "Requirements or acceptance criteria",
+      "acceptedTypes": [
+        "api-spec",
+        "architecture",
+        "document",
+        "requirements",
+        "specification",
+        "test-cases",
+        "ui-design",
+        "user-stories"
+      ],
+      "minInputs": 1,
+      "optionalInputs": [
+        "specification"
+      ],
+      "outputs": [
+        "test scenarios"
+      ],
+      "representations": {
+        "formats": true,
+        "canonical": ["testscenarios_*.json", "review_*.json"]
+      },
+      "outputValidation": {
+        "artifactStem": "testscenarios"
+      },
+      "approval": "Handoff artifacts need an explicit approval: the person presses the Approve button for the exact file (no name is typed; the session user is recorded). Go Ahead, Skip or silence never approve; Keep as draft approves nothing.",
+      "e2eRequired": true,
+      "supportsIndividual": true,
+      "discoverKinds": [
+        "requirements-doc",
+        "user-stories",
+        "specification",
+        "test-cases"
+      ],
+      "legacyAliases": [],
+      "milestones": [
+        {
+          "key": "analyze",
+          "label": "Specification analysis"
+        },
+        {
+          "key": "design",
+          "label": "Scenario design"
+        },
+        {
+          "key": "validate",
+          "label": "Validation"
+        },
+        {
+          "key": "artifacts",
+          "label": "Artifact registration"
+        },
+        {
+          "key": "approval",
+          "label": "Approval"
+        }
+      ],
+      "producesTypes": [
+        "test-scenario",
+        "test-cases"
+      ],
+      "modes": [
+        "validate",
+        "refine",
+        "generate",
+        "review"
+      ],
+      "validateAgainst": [
+        "requirements",
+        "specification",
+        "user-stories",
+        "document"
+      ],
+      "traceability": {
+        "role": "producer",
+        "nodeType": "scenario",
+        "items": [
+          "scenarios"
+        ],
+        "id": "id",
+        "aliases": [],
+        "refs": [
+          "featureId",
+          "acId",
+          "storyId",
+          "requirementId",
+          "sourceRef"
+        ],
+        "text": [
+          "title"
+        ],
+        "strict": [],
+        "coverageLevel": "scenario"
+      }
+    },
+    {
+      "id": "test-case-generation",
+      "expectedArtifacts": [
+        "testcases_*.json"
+      ],
+      "order": 5,
+      "view": {
+        "budgetChars": 24000
+      },
+      "name": "Test Case Generation",
+      "title": "Test Case Generation",
+      "description": "Create detailed test cases.",
+      "requires": "Scenarios, requirements or acceptance criteria",
+      "acceptedTypes": [
+        "api-spec",
+        "architecture",
+        "document",
+        "requirements",
+        "specification",
+        "test-cases",
+        "ui-design",
+        "user-stories"
+      ],
+      "minInputs": 1,
+      "optionalInputs": [
+        "test-scenario"
+      ],
+      "outputs": [
+        "detailed test cases"
+      ],
+      "representations": {
+        "formats": true,
+        "canonical": ["testcases_*.json", "review_*.json"]
+      },
+      "outputValidation": {
+        "artifactStem": "testcases"
+      },
+      "approval": "Handoff artifacts need an explicit approval: the person presses the Approve button for the exact file (no name is typed; the session user is recorded). Go Ahead, Skip or silence never approve; Keep as draft approves nothing.",
+      "e2eRequired": true,
+      "supportsIndividual": true,
+      "discoverKinds": [
+        "requirements-doc",
+        "user-stories",
+        "specification",
+        "test-cases"
+      ],
+      "legacyAliases": [],
+      "milestones": [
+        {
+          "key": "analyze",
+          "label": "Scenario analysis"
+        },
+        {
+          "key": "generate",
+          "label": "Test case generation"
+        },
+        {
+          "key": "validate",
+          "label": "Validation"
+        },
+        {
+          "key": "artifacts",
+          "label": "Artifact registration"
+        },
+        {
+          "key": "approval",
+          "label": "Approval"
+        }
+      ],
+      "producesTypes": [
+        "test-cases"
+      ],
+      "modes": [
+        "validate",
+        "refine",
+        "generate",
+        "review"
+      ],
+      "validateAgainst": [
+        "requirements",
+        "specification",
+        "user-stories",
+        "document"
+      ],
+      "traceability": {
+        "role": "producer",
+        "nodeType": "test-case",
+        "items": [
+          "testCases"
+        ],
+        "id": "id",
+        "aliases": [],
+        "refs": [
+          "scenarioId",
+          "acId",
+          "storyId",
+          "requirementId",
+          "links"
+        ],
+        "text": [
+          "title"
+        ],
+        "strict": [
+          "scenarioId"
+        ],
+        "coverageLevel": "test-case"
+      }
+    },
+    {
+      "id": "test-data-generation",
+      "expectedArtifacts": [
+        "testdata-draft_*.json"
+      ],
+      "order": 6,
+      "view": {
+        "budgetChars": 24000
+      },
+      "name": "Test Data Generation",
+      "title": "Test Data Generation & Validation",
+      "description": "Generate test data for existing test cases.",
+      "requires": "Test cases (or requirements)",
+      "acceptedTypes": [
+        "api-spec",
+        "architecture",
+        "document",
+        "requirements",
+        "specification",
+        "test-cases",
+        "test-data",
+        "ui-design",
+        "user-stories"
+      ],
+      "minInputs": 1,
+      "optionalInputs": [
+        "specification"
+      ],
+      "outputs": [
+        "test data sets"
+      ],
+      "representations": {
+        "formats": true,
+        "canonical": ["testdata_*.json", "testdata-draft_*.json", "review_*.json"]
+      },
+      "outputValidation": {
+        "artifactStem": "testdata-draft"
+      },
+      "approval": "Handoff artifacts need an explicit approval: the person presses the Approve button for the exact file (no name is typed; the session user is recorded). Go Ahead, Skip or silence never approve; Keep as draft approves nothing.",
+      "e2eRequired": false,
+      "supportsIndividual": true,
+      "discoverKinds": [
+        "test-cases",
+        "specification",
+        "requirements-doc",
+        "test-data",
+        "duplicate-dataset-list"
+      ],
+      "legacyAliases": [],
+      "milestones": [
+        {
+          "key": "analyze",
+          "label": "Test case analysis"
+        },
+        {
+          "key": "generate",
+          "label": "Test data generation"
+        },
+        {
+          "key": "validate",
+          "label": "Validation"
+        },
+        {
+          "key": "artifacts",
+          "label": "Artifact registration"
+        },
+        {
+          "key": "approval",
+          "label": "Approval"
+        }
+      ],
+      "producesTypes": [
+        "test-data"
+      ],
+      "modes": [
+        "validate",
+        "refine",
+        "generate",
+        "review"
+      ],
+      "validateAgainst": [
+        "requirements",
+        "specification",
+        "user-stories",
+        "document",
+        "test-cases"
+      ],
+      "traceability": {
+        "role": "producer",
+        "nodeType": "test-data",
+        "items": [
+          "datasets"
+        ],
+        "id": "id",
+        "idFallback": [
+          "testCase"
+        ],
+        "aliases": [],
+        "refs": [
+          "testCase"
+        ],
+        "text": [],
+        "strict": [
+          "testCase"
+        ],
+        "coverageLevel": "test-data"
+      }
+    },
+    {
+      "id": "deduplication-validation",
+      "expectedArtifacts": [
+        "dedup-validation_*.json"
+      ],
+      "order": 7,
+      "view": {
+        "budgetChars": 30000
+      },
+      "name": "Deduplication Validation",
+      "title": "Deduplication Validation",
+      "description": "Find duplicate or overlapping QA artifacts.",
+      "requires": "QA artifacts to compare",
+      "acceptedTypes": [
+        "api-spec",
+        "architecture",
+        "document",
+        "execution-results",
+        "playwright-tests",
+        "requirements",
+        "specification",
+        "test-cases",
+        "test-data",
+        "ui-design",
+        "user-stories"
+      ],
+      "minInputs": 1,
+      "optionalInputs": [],
+      "outputs": [
+        "deduplication and quality report"
+      ],
+      "representations": {
+        "formats": true,
+        "canonical": ["dedup-validation_*.json"]
+      },
+      "outputValidation": {
+        "artifactStem": "dedup-validation"
+      },
+      "approval": "Handoff artifacts need an explicit approval: the person presses the Approve button for the exact file (no name is typed; the session user is recorded). Go Ahead, Skip or silence never approve; Keep as draft approves nothing.",
+      "e2eRequired": false,
+      "supportsIndividual": true,
+      "discoverKinds": [
+        "requirements-doc",
+        "user-stories",
+        "specification",
+        "test-cases",
+        "test-data",
+        "rtm",
+        "duplicate-dataset-list"
+      ],
+      "legacyAliases": [
+        "artifact-deduplication"
+      ],
+      "milestones": [
+        {
+          "key": "analyze",
+          "label": "Duplicate analysis"
+        },
+        {
+          "key": "result",
+          "label": "Review result generation"
+        },
+        {
+          "key": "validate",
+          "label": "Validation"
+        },
+        {
+          "key": "artifacts",
+          "label": "Artifact registration"
+        },
+        {
+          "key": "approval",
+          "label": "Approval"
+        }
+      ],
+      "producesTypes": [],
+      "modes": [],
+      "validateAgainst": [],
+      "traceability": {
+        "role": "validator",
+        "reason": "reviews other artifacts; it creates no requirement-derived artifact of its own"
+      }
+    },
+    {
+      "id": "playwright-generation",
+      "expectedArtifacts": [
+        "*suite*.zip"
+      ],
+      "staleAfterSeconds": 1800,
+      "order": 8,
+      "view": {
+        "budgetChars": 30000,
+        "prefer": [
+          "screen",
+          "element",
+          "label",
+          "navigation",
+          "component",
+          "interaction",
+          "heading"
+        ]
+      },
+      "name": "Playwright Generation",
+      "title": "Playwright Generation",
+      "description": "Generate browser automation.",
+      "requires": "Test cases or application screens",
+      "acceptedTypes": [
+        "playwright-tests",
+        "specification",
+        "test-cases",
+        "ui-design"
+      ],
+      "minInputs": 1,
+      "optionalInputs": [
+        "ui-design"
+      ],
+      "outputs": [
+        "Playwright TypeScript suite"
+      ],
+      "representations": {
+        "formats": false,
+        "canonical": []
+      },
+      "outputValidation": {
+        "artifactStem": null
+      },
+      "approval": "Handoff artifacts need an explicit approval: the person presses the Approve button for the exact file (no name is typed; the session user is recorded). Go Ahead, Skip or silence never approve; Keep as draft approves nothing.",
+      "e2eRequired": true,
+      "supportsIndividual": true,
+      "discoverKinds": [
+        "test-cases",
+        "automation-config",
+        "specification"
+      ],
+      "legacyAliases": [],
+      "milestones": [
+        {
+          "key": "preflight",
+          "label": "Playwright preflight"
+        },
+        {
+          "key": "selectors",
+          "label": "Selector verification"
+        },
+        {
+          "key": "generate",
+          "label": "Suite generation"
+        },
+        {
+          "key": "package",
+          "label": "Suite packaging"
+        },
+        {
+          "key": "validate",
+          "label": "Validation"
+        },
+        {
+          "key": "artifacts",
+          "label": "Artifact registration"
+        },
+        {
+          "key": "approval",
+          "label": "Approval"
+        }
+      ],
+      "producesTypes": [
+        "playwright-tests"
+      ],
+      "modes": [
+        "validate",
+        "refine",
+        "generate",
+        "review"
+      ],
+      "validateAgainst": [
+        "test-cases",
+        "specification",
+        "ui-design"
+      ],
+      "traceability": {
+        "role": "producer",
+        "nodeType": "automation",
+        "archive": true,
+        "id": "name",
+        "aliases": [],
+        "refs": [],
+        "text": [],
+        "coverageLevel": "automation"
+      }
+    },
+    {
+      "id": "test-failure-analysis",
+      "expectedArtifacts": [
+        "execution-report_*.json"
+      ],
+      "order": 9,
+      "view": {
+        "budgetChars": 30000,
+        "prefer": [
+          "row",
+          "test",
+          "text",
+          "heading"
+        ]
+      },
+      "name": "Test Failure Analysis",
+      "title": "Test Failure Analysis",
+      "description": "Analyze actual execution failures.",
+      "requires": "Actual execution results",
+      "evidenceHint": "Execution results must be supplied by you: run the generated suite (run-tests.bat) and give its results here; they are never generated, assumed or filled in by the plugin. Acceptable: real results from running the Playwright suite, for example the allure-results folder, a Playwright JSON report (run with --reporter=json) or JUnit XML. Each failure needs its expected-versus-actual evidence: the error message, the failing step, and a screenshot, trace or log. Without real results nothing is analysed and nothing is invented.",
+      "acceptedTypes": [
+        "execution-results"
+      ],
+      "minInputs": 1,
+      "optionalInputs": [],
+      "outputs": [
+        "execution report and proposals"
+      ],
+      "representations": {
+        "formats": true,
+        "canonical": ["execution-report_*.json"]
+      },
+      "outputValidation": {
+        "artifactStem": null
+      },
+      "approval": "Handoff artifacts need an explicit approval: the person presses the Approve button for the exact file (no name is typed; the session user is recorded). Go Ahead, Skip or silence never approve; Keep as draft approves nothing.",
+      "e2eRequired": true,
+      "supportsIndividual": true,
+      "discoverKinds": [
+        "execution-results",
+        "execution-results (folder)",
+        "test-cases",
+        "specification",
+        "rtm",
+        "automation-config"
+      ],
+      "legacyAliases": [],
+      "milestones": [
+        {
+          "key": "analyze",
+          "label": "Failure classification"
+        },
+        {
+          "key": "result",
+          "label": "Failure analysis result"
+        },
+        {
+          "key": "validate",
+          "label": "Validation"
+        },
+        {
+          "key": "artifacts",
+          "label": "Artifact registration"
+        },
+        {
+          "key": "approval",
+          "label": "Approval"
+        }
+      ],
+      "producesTypes": [],
+      "modes": [],
+      "validateAgainst": [],
+      "traceability": {
+        "role": "producer",
+        "nodeType": "failure",
+        "items": [
+          "failures",
+          "findings"
+        ],
+        "id": "id",
+        "aliases": [],
+        "refs": [
+          "testCase",
+          "testId",
+          "testCaseId", "tcId", "acIds", "reqIds"
+        ],
+        "text": [],
+        "coverageLevel": null,
+        "coverageNote": "each failure is linked to its test case and requirement; the execution results of every test (passed ones included, from scripts/parse_junit.py) establish execution coverage where results exist"
+      }
+    },
+    {
+      "id": "requirements-traceability",
+      "expectedArtifacts": [
+        "traceability_*.json"
+      ],
+      "order": 10,
+      "view": {
+        "budgetChars": 30000
+      },
+      "name": "Requirements Traceability",
+      "title": "Requirements Traceability",
+      "description": "Map requirements to test cases and show coverage.",
+      "requires": "Two artifacts, such as requirements and test cases",
+      "acceptedTypes": [
+        "api-spec",
+        "architecture",
+        "document",
+        "execution-results",
+        "playwright-tests",
+        "requirements",
+        "specification",
+        "test-cases",
+        "test-data",
+        "test-scenario",
+        "ui-design",
+        "user-stories"
+      ],
+      "minInputs": 2,
+      "optionalInputs": [
+        "playwright-tests",
+        "execution-results"
+      ],
+      "outputs": [
+        "traceability matrix and coverage report"
+      ],
+      "representations": {
+        "formats": true,
+        "canonical": ["traceability_*.json"]
+      },
+      "outputValidation": {
+        "artifactStem": "traceability"
+      },
+      "approval": "Handoff artifacts need an explicit approval: the person presses the Approve button for the exact file (no name is typed; the session user is recorded). Go Ahead, Skip or silence never approve; Keep as draft approves nothing.",
+      "e2eRequired": true,
+      "supportsIndividual": true,
+      "discoverKinds": [
+        "requirements-doc",
+        "user-stories",
+        "specification",
+        "test-cases",
+        "test-data",
+        "rtm",
+        "duplicate-dataset-list"
+      ],
+      "legacyAliases": [
+        "artifact-traceability"
+      ],
+      "milestones": [
+        {
+          "key": "analyze",
+          "label": "Link matching"
+        },
+        {
+          "key": "result",
+          "label": "Traceability matrix generation"
+        },
+        {
+          "key": "validate",
+          "label": "Validation"
+        },
+        {
+          "key": "artifacts",
+          "label": "Artifact registration"
+        },
+        {
+          "key": "approval",
+          "label": "Approval"
+        }
+      ],
+      "producesTypes": [],
+      "modes": [],
+      "validateAgainst": [],
+      "traceability": {
+        "role": "consumer",
+        "reason": "builds the traceability record from the producers' outputs; it never triggers itself"
+      }
+    }
+  ],
+  "modeCatalog": {
+    "refine": {
+      "label": "Refine or complete",
+      "description": "Expand or finish the supplied material, keeping its IDs; nothing is regenerated from scratch."
+    },
+    "review": {
+      "label": "Duplicate check only",
+      "description": "Run the duplicate check (Deduplication Validation engine) on the supplied material and report the findings; nothing is regenerated."
+    },
+    "validate": {
+      "label": "Review and give feedback",
+      "description": "Check the supplied material against its sources with this skill's own criteria and report findings; nothing is regenerated and the supplied files are not changed."
+    },
+    "generate": {
+      "label": "Generate new",
+      "description": "Ignore the supplied output and produce new material from the sources."
+    }
+  },
+  "traceability": {
+    "_comment": "Automatic traceability. TWO separate ideas: (1) a skill is a PRODUCER when its output can join the run's traceability record (traceability.role = producer); (2) an artifact COUNTS TOWARD COVERAGE only when its skill has a coverageLevel (below). Discovery is the source; Specification Analysis is traceable but adds no downstream coverage; failure analysis lists failures only. The record is built from the second completed producer on (traceability-record_<runId>.json). nodeTypeOrder runs from the source to the most downstream artifact.",
+    "minProducers": 2,
+    "nodeTypeOrder": [
+      "requirement",
+      "consolidated-requirement",
+      "specification-requirement",
+      "story",
+      "scenario",
+      "test-case",
+      "test-data",
+      "automation",
+      "execution-result", "failure"
+    ],
+    "coverageLevels": [
+      {
+        "level": "story",
+        "label": "User story traceability",
+        "nodeType": "story",
+        "meaning": "a requirement is cited by a user story. It is NOT tested."
+      },
+      {
+        "level": "scenario",
+        "label": "Test scenario coverage",
+        "nodeType": "scenario",
+        "meaning": "a requirement is reached by a designed test scenario. It is not yet a runnable test."
+      },
+      {
+        "level": "test-case",
+        "label": "Test case coverage",
+        "nodeType": "test-case",
+        "meaning": "a requirement is reached by a written test case. It has not been executed."
+      },
+      {
+        "level": "test-data",
+        "label": "Test data coverage",
+        "nodeType": "test-data",
+        "meaning": "a requirement is reached by test data through a test case."
+      },
+      {
+        "level": "automation",
+        "label": "Automation coverage",
+        "nodeType": "automation",
+        "meaning": "a requirement is reached by an automated test that names it or its test case."
+      },
+      {
+        "level": "execution",
+        "label": "Test execution coverage",
+        "nodeType": "execution-result",
+        "meaning": "a requirement has a recorded test execution result.",
+        "whyNotMeasurable": "no execution-results artifact is part of this record: run Test Failure Analysis on the real results (scripts/parse_junit.py lists every test, passed ones included)"
+      }
+    ]
+  }
+}

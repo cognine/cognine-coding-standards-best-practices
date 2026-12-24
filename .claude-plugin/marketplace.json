@@ -45,6 +45,12 @@
       "source": "./plugins/python-fastapi-coding-standards-best-practices",
       "description": "Python and FastAPI standards with short commands and automatic PostToolUse checks.",
       "version": "1.0.0"
+    },
+	{
+      "name": "qa-pipeline",
+      "source": "./plugins/qa-pipeline",
+      "description": "A comprehensive QA plugin that transforms raw requirements into traceable, reviewed test results through ten specialized QA skills, a guided wizard, built-in safety checks, and a centralized backend for end-to-end auditability.",
+      "version": "1.0.0"
     }
   ]
 }
