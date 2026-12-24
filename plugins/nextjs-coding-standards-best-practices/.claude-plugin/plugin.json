@@ -1,0 +1,22 @@
+{
+  "name": "nextjs-coding-standards-best-practices",
+  "displayName": "Next.js Coding Standards & Best Practices",
+  "description": "Comprehensive Next.js coding standards and best practices plugin for Claude Code. Bundles 9 skill files, 3 PostToolUse hooks, and 4 on-demand slash commands derived from the Next.js Open Source Coding Standards document.",
+  "version": "1.0.0",
+  "author": { "name": "Cognine" },
+  "license": "MIT",
+  "keywords": [
+    "nextjs",
+    "react",
+    "typescript",
+    "coding-standards",
+    "best-practices",
+    "naming-conventions",
+    "architecture",
+    "security",
+    "linting",
+    "code-review",
+    "testing",
+    "documentation"
+  ]
+}

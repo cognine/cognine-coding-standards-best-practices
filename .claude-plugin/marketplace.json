@@ -69,6 +69,12 @@
       "source": "./plugins/typescript-coding-standards-best-practices",
       "description": "TypeScript coding standards and best practices for Claude Code, generated from the TypeScript Coding Standards document.",
       "version": "1.0.0"
+    },
+	{
+      "name": "nextjs-coding-standards-best-practices",
+      "source": "./plugins/nextjs-coding-standards-best-practices",
+      "description": "Next.js coding standards and best practices for Claude Code, generated from the Next.js Coding Standards document.",
+      "version": "1.0.0"
     }
   ]
 }
