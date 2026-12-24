@@ -1,0 +1,9 @@
+{
+  "name": "swift-coding-standards-best-practices",
+  "displayName": "SwiftUI Coding Standards & Best Practices",
+  "description": "Comprehensive SwiftUI coding standards and best practices plugin for Claude Code. Bundles 10 skill files, 2 PostToolUse hooks, and 3 on-demand slash commands derived from the SwiftUI Coding Standards document.",
+  "version": "1.0.0",
+  "author": { "name": "Cognine" },
+  "license": "MIT",
+  "keywords": ["swift", "swiftui", "ios", "coding-standards", "best-practices", "mvvm", "state-management", "accessibility", "security", "performance", "testing"]
+}

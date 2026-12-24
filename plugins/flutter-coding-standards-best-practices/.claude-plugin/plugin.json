@@ -1,0 +1,9 @@
+{
+  "name": "flutter-coding-standards-best-practices",
+  "displayName": "Flutter Coding Standards & Best Practices",
+  "description": "Comprehensive Flutter coding standards and best practices plugin for Claude Code. Bundles 5 skill files, 2 PostToolUse hooks, and 3 on-demand slash commands derived from the Flutter Coding Standards document.",
+  "version": "1.0.0",
+  "author": { "name": "Cognine" },
+  "license": "MIT",
+  "keywords": ["flutter", "dart", "coding-standards", "best-practices", "null-safety", "state-management", "performance", "security", "linting", "code-review", "testing", "documentation"]
+}

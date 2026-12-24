@@ -75,6 +75,24 @@
       "source": "./plugins/nextjs-coding-standards-best-practices",
       "description": "Next.js coding standards and best practices for Claude Code, generated from the Next.js Coding Standards document.",
       "version": "1.0.0"
+    },
+	{
+      "name": "kotlin-coding-standards-best-practices",
+      "source": "./plugins/kotlin-coding-standards-best-practices",
+      "description": "Kotlin coding standards and best practices for Claude Code, generated from the Kotlin Coding Standards document.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "swift-coding-standards-best-practices",
+      "source": "./plugins/swift-coding-standards-best-practices",
+      "description": "Swift/SwiftUI coding standards and best practices for Claude Code, generated from the SwiftUI Coding Standards document.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "flutter-coding-standards-best-practices",
+      "source": "./plugins/flutter-coding-standards-best-practices",
+      "description": "Flutter coding standards and best practices for Claude Code, generated from the Flutter Coding Standards document.",
+      "version": "1.0.0"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "name": "kotlin-coding-standards-best-practices",
+  "displayName": "Kotlin Coding Standards & Best Practices",
+  "description": "Comprehensive Kotlin coding standards and best practices plugin for Claude Code. Bundles 8 skill files, 2 PostToolUse hooks, and 3 on-demand slash commands derived from the Kotlin Coding Standards document.",
+  "version": "1.0.0",
+  "author": { "name": "Cognine" },
+  "license": "MIT",
+  "keywords": [
+    "kotlin",
+    "android",
+    "coding-standards",
+    "best-practices",
+    "null-safety",
+    "coroutines",
+    "state-management",
+    "clean-architecture",
+    "naming-conventions",
+    "security",
+    "testing"
+  ]
+}
