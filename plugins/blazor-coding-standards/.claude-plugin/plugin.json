@@ -1,0 +1,9 @@
+{
+  "name": "blazor-coding-standards",
+  "version": "1.0.0",
+  "description": "Enforces Cognine's Blazor Coding Standards (Server and WebAssembly): hosting models, project structure, naming, file headers, lifecycle and disposal, component design, rendering performance, forms, state, JS interop, error handling, DI lifetimes, approved libraries, GitFlow, bUnit testing and security. Ships skills, blocking hooks, commands and a self-test.",
+  "author": { "name": "Cognine - AzureApps Practice" },
+  "homepage": "https://cognine.example/azureapps/blazor-standards",
+  "license": "Internal-Confidential",
+  "keywords": ["blazor", "blazor-server", "blazor-webassembly", "razor-components", "bunit", "mudblazor", "dotnet", "csharp", "code-review"]
+}

@@ -80,12 +80,12 @@ def scan(text: str):
 
         if UNSAFE_RAW_SQL_CALL.search(line):
             findings.append(
-                (lineno, line.strip(), "interpolated string passed to FromSqlRaw/ExecuteSqlRaw — "
+                (lineno, line.strip(), "interpolated string passed to FromSqlRaw/ExecuteSqlRaw - "
                                         "use FromSqlInterpolated/parameters instead (Sec. 8.3)")
             )
         elif SQL_INTERPOLATION_PATTERN.search(line) or SQL_CONCAT_PATTERN.search(line):
             findings.append(
-                (lineno, line.strip(), "SQL built via string interpolation/concatenation — "
+                (lineno, line.strip(), "SQL built via string interpolation/concatenation - "
                                         "possible SQL injection (Sec. 8.3)")
             )
     return findings
@@ -115,9 +115,9 @@ def main():
     for lineno, snippet, why in findings:
         lines.append(f"  - line ~{lineno}: {why}\n      {snippet}")
     lines.append(
-        "\nFix the offending line(s) — pull secrets from Azure Key Vault / configuration "
+        "\nFix the offending line(s) - pull secrets from Azure Key Vault / configuration "
         "instead of hardcoding, and use EF Core LINQ or FromSqlInterpolated/parameterised "
-        "queries instead of building SQL with string interpolation or concatenation — then "
+        "queries instead of building SQL with string interpolation or concatenation - then "
         "retry. See the csharp-security-practices skill for compliant examples."
     )
     sys.stderr.write("\n".join(lines) + "\n")

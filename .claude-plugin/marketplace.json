@@ -93,6 +93,18 @@
       "source": "./plugins/flutter-coding-standards-best-practices",
       "description": "Flutter coding standards and best practices for Claude Code, generated from the Flutter Coding Standards document.",
       "version": "1.0.0"
+    },
+	{
+      "name": "aspnet-mvc-coding-standards",
+      "source": "./plugins/aspnet-mvc-coding-standards",
+      "description": "Enforces Cognine's ASP.NET MVC Coding Standards (AzureApps Practice, v1.0) for ASP.NET Core projects: Clean Architecture layering, naming, documentation, thin controllers, request/response and validation design, middleware ordering, caching, OpenAPI, approved libraries, security practices, observability, GitFlow/commit conventions, and unit testing coverage targets.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "blazor-coding-standards",
+      "source": "./plugins/blazor-coding-standards",
+      "description": "Enforces Cognine's Blazor Coding Standards (AzureApps Practice, v1.0) for ASP.NET Core projects: Clean Architecture layering, naming, documentation, component design, request/response and validation design, middleware ordering, caching, OpenAPI, approved libraries, security practices, observability, GitFlow/commit conventions, and unit testing coverage targets.",
+      "version": "1.0.0"
     }
   ]
 }

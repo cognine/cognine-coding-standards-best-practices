@@ -1,0 +1,28 @@
+{
+  "description": "Automated guardrails for Cognine Blazor Coding Standards v1.0 — component file headers, EventCallback and @key usage, parameter documentation, EditForm, naming, lifecycle and disposal (subscriptions, JS module and DotNetObjectReference disposal, JS interop timing, InvokeAsync for background updates), layering (no Infrastructure, DbContext or repositories in Blazor) and DI lifetimes, circuit security, sensitive browser storage, error leakage, secrets, approved libraries, branch names, commit messages and protected branches.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_commit_message.py\"" },
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_branch_name.py\"" },
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_protected_branches.py\"" },
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_approved_libraries.py\"" },
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_layer_and_di.py\"" }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|create_file|str_replace",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_file_header.py\"" },
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_component_design.py\"" },
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_component_lifecycle.py\"" },
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_layer_and_di.py\"" },
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_blazor_security.py\"" },
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/check_approved_libraries.py\"" }
+        ]
+      }
+    ]
+  }
+}

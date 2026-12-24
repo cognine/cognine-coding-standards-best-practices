@@ -1,0 +1,25 @@
+{
+  "name": "aspnet-mvc-coding-standards",
+  "version": "1.1.2",
+  "description": "Enforces Cognine's ASP.NET Core MVC Coding Standards (v1.0 + October 2026 addendum, .NET 10 LTS): Clean Architecture, naming, thin controllers and ViewModels, middleware order, approved libraries, analyzers, async and EF Core rules, HTTP resilience, rate limiting, security, observability, and GitFlow. Ships skills, blocking hooks and commands.",
+  "author": {
+    "name": "Cognine - AzureApps Practice"
+  },
+  "homepage": "https://cognine.example/azureapps/aspnet-mvc-standards",
+  "license": "Internal-Confidential",
+  "keywords": [
+    "aspnet-core",
+    "clean-architecture",
+    "code-review",
+    "csharp",
+    "dotnet",
+    "dotnet10",
+    "efcore",
+    "middleware",
+    "mvc",
+    "opentelemetry",
+    "rate-limiting",
+    "razor",
+    "service-layer"
+  ]
+}

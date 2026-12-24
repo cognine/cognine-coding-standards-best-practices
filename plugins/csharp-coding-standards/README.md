@@ -17,7 +17,7 @@ It has two halves:
 ## Layout
 
 ```
-cognine-csharp-coding-standards/
+csharp-coding-standards/
 ├── .claude-plugin/
 │   └── plugin.json
 ├── skills/
@@ -79,7 +79,7 @@ The security and library hooks are deliberately **heuristic**, not a replacement
 
 ## Installing
 
-1. Copy this `cognine-csharp-coding-standards/` folder into your Claude Code plugins directory
+1. Copy this `csharp-coding-standards/` folder into your Claude Code plugins directory
    (or add it to your team's internal plugin marketplace).
 2. Enable the plugin for the C# repo(s) you want it applied to.
 3. Skills load automatically when relevant; hooks run automatically on the matching tool calls

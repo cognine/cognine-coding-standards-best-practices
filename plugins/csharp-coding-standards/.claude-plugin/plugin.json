@@ -1,5 +1,5 @@
 {
-  "name": "cognine-csharp-coding-standards",
+  "name": "csharp-coding-standards",
   "version": "1.0.0",
   "description": "Enforces Cognine's C# Coding Standards & Best Practices Guide (AzureApps Practice, v1.0): naming conventions, syntax formatting, Clean Architecture folder structure, XML documentation, SOLID/guard-clause design, approved libraries, Git Flow branching + commit conventions, unit testing conventions, and security practices. Ships as a set of skills (guidance Claude follows while writing/reviewing C#) plus hooks (automated checks that run on git commits, package installs, and file edits).",
   "author": {
